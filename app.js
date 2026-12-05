@@ -13,21 +13,21 @@
   var DOW = { 22: 'вт', 23: 'ср', 24: 'чт', 25: 'пт', 26: 'сб' };
   var DATES = [22, 23, 24, 25, 26];
   var ZK = {
-    old:    { c: '#c2571a', label: 'старый город' },
-    grand:  { c: '#b8860b', label: 'дворцы и парадные площади' },
-    shop:   { c: '#d1477a', label: 'торговые улицы' },
-    boho:   { c: '#8b5fd6', label: 'атмосферные кварталы' },
-    taste:  { c: '#a3703a', label: 'рынок и еда' },
-    modern: { c: '#2f7fd1', label: 'небоскрёбы и новая архитектура' },
-    green:  { c: '#2f9e62', label: 'парки и зелень' },
-    fun:    { c: '#e07a1f', label: 'развлечения' }
+    old:    { c: '#c2571a', label: 'старый город', short: 'старый город' },
+    grand:  { c: '#b8860b', label: 'дворцы и парадные площади', short: 'дворцы' },
+    shop:   { c: '#d1477a', label: 'торговые улицы', short: 'торговые улицы' },
+    boho:   { c: '#8b5fd6', label: 'атмосферные кварталы', short: 'атмосферные кварталы' },
+    taste:  { c: '#a3703a', label: 'рынок и еда', short: 'рынок и еда' },
+    modern: { c: '#2f7fd1', label: 'небоскрёбы и новая архитектура', short: 'небоскрёбы' },
+    green:  { c: '#2f9e62', label: 'парки и зелень', short: 'парки' },
+    fun:    { c: '#e07a1f', label: 'развлечения', short: 'развлечения' }
   };
   var LAYERS = [
     { id: 'prog', label: 'Программа' },
+    { id: 'zones', label: 'Районы' },
     { id: 'sight', label: 'Музеи' },
     { id: 'market', label: 'Ярмарки' },
-    { id: 'food', label: 'Еда' },
-    { id: 'zones', label: 'Районы' }
+    { id: 'food', label: 'Еда' }
   ];
   var S = 'fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"';
   var ICONS = {
@@ -42,7 +42,8 @@
   var $ = function (id) { return document.getElementById(id); };
   var mainEl = $('main'), vp = $('map'), chipsEl = $('chips'), layersEl = $('layers');
   var sheet = $('sheet'), tabsEl = $('tabs'), card = $('card'), toastEl = $('toast'), locBtn = $('loc');
-  var area = null, cardKey = null;
+  var area = null, cardKey = null, solo = false;   // solo: only the zones are drawn
+  var grip = $('grip'), gripTitle = $('griptitle'), legend = $('legend');
   var day = null, selKey = null, selI = -1;
   var on = { prog: true, sight: true, market: true, food: true, zones: true };
   try {
@@ -106,6 +107,8 @@
     return '<p class="rate"><b>★ ' + r1(p.r) + '</b><span>' + reviews(p.rc) + (p.rnote ? ' · ' + esc(p.rnote) : '') + '</span></p>';
   }
   function whyHtml(p) { return p.why ? '<p class="why"><b>Почему:</b> ' + esc(p.why) + '</p>' : ''; }
+  // What locals and travellers say outside Google (Reddit, city guides).
+  function sayHtml(p) { return p.say ? '<p class="say"><b>Что говорят:</b> ' + esc(p.say) + '</p>' : ''; }
   function byRating(a, b) { return (P[b].r || 0) - (P[a].r || 0) || (P[b].rc || 0) - (P[a].rc || 0); }
   function hoursBlock(p) {
     if (p.hrs) return dayFor(p) ? hoursToday(p, day.dnum) : null;
@@ -129,7 +132,7 @@
     h += '<div class="time"><span class="kind-ico ' + p.cat + '">' + iconFor(p) + '</span></div><div class="body">';
     h += '<div class="title"><span>' + esc(p.name) + '</span></div>';
     h += '<p class="meta">' + esc([p.kind, p.area].filter(Boolean).join(' · ')) + '</p>';
-    h += rateHtml(p) + whyHtml(p);
+    h += rateHtml(p) + whyHtml(p) + sayHtml(p);
     if (p.note) h += '<p class="text">' + esc(p.note) + '</p>';
     h += infoHtml(p);
     h += gmLink(placeUrl(key), 'Открыть в Google Maps');
@@ -216,21 +219,30 @@
   function divIcon(html) { return L.divIcon({ className: 'mk', iconSize: [0, 0], html: html }); }
   ZONES.forEach(function (z, i) {
     var c = ZK[z.k].c;
-    L.polygon(z.rings, { pane: 'zones', color: c, weight: 2, opacity: 0.85, fillColor: c, fillOpacity: 0.24, interactive: false }).addTo(zoneLayer);
-    z.label = L.marker(z.c, { pane: 'zlabels', keyboard: false, icon: divIcon('<div class="zl" style="color:' + c + '">' + esc(z.name) + '</div>') })
+    z.poly = L.polygon(z.rings, { pane: 'zones', color: c, weight: 2, opacity: 0.9, fillColor: c, fillOpacity: 0.28 })
+      .on('click', function (e) { L.DomEvent.stop(e); showZone(i); }).addTo(zoneLayer);
+    z.label = L.marker(z.c, { pane: 'zlabels', keyboard: false, icon: divIcon('<div class="zl" style="--c:' + c + '">' + esc(z.name) + '</div>') })
       .on('click', function (e) { L.DomEvent.stop(e); showZone(i); }).addTo(zlabelLayer);
   });
+  legend.innerHTML = Object.keys(ZK).map(function (k) { return '<span><i style="background:' + ZK[k].c + '"></i>' + esc(ZK[k].short) + '</span>'; }).join('');
+  function hiZone(sel) {
+    ZONES.forEach(function (z, j) { z.poly.setStyle(j === sel ? { weight: 4, fillOpacity: 0.5 } : { weight: 2, fillOpacity: solo ? 0.36 : 0.28 }); });
+  }
+  function syncSolo() {
+    vp.classList.toggle('solo', solo);
+    legend.hidden = !solo || !card.hidden;
+  }
   function toggle(l, v) { if (v && !map.hasLayer(l)) map.addLayer(l); else if (!v && map.hasLayer(l)) map.removeLayer(l); }
   // Zoom decides how much detail the markers carry and which zone names fit.
   function onZoom() {
-    var z = map.getZoom(), showZ = on.zones && z >= 11.5;
+    var z = map.getZoom(), showZ = (on.zones || solo) && z >= 11.5;
     vp.classList.toggle('far', z < 14.75);
     vp.classList.toggle('near', z >= 14.75);
     vp.classList.toggle('tiny', z < 12.5);
     toggle(zoneLayer, showZ); toggle(zlabelLayer, showZ);
     if (showZ) ZONES.forEach(function (zn) {
       var el = zn.label.getElement();
-      if (el) el.style.display = zn.a * Math.pow(4, z - 16) >= 5000 ? '' : 'none';
+      if (el) el.style.display = zn.a * Math.pow(4, z - 16) >= (solo ? 2200 : 5000) ? '' : 'none';
     });
   }
   map.on('zoomend', onZoom);
@@ -261,9 +273,9 @@
     if (pts.length < 2) { map.fitBounds(AREAS[area].b, { animate: !!animate }); return; }
     map.fitBounds(L.latLngBounds(pts), { paddingTopLeft: [34, 64], paddingBottomRight: [66, 60], maxZoom: 16.5, animate: !!animate });
   }
-  // Puts a point a little above the middle, so the info card does not cover it.
+  // Puts a point in the upper quarter of the map: the info card takes the lower half.
   function focusOn(ll, zoom) {
-    var c = map.unproject(map.project(ll, zoom).add([0, map.getSize().y * 0.08]), zoom);
+    var c = map.unproject(map.project(ll, zoom).add([0, map.getSize().y * 0.27]), zoom);
     map.setView(c, zoom, { animate: map.distance(map.getCenter(), ll) < 6000 });
   }
 
@@ -275,6 +287,7 @@
   function drawPins() {
     var d = day.dnum, line = [], last = null;
     pinLayer.clearLayers(); marks = {};
+    if (solo) { trail.setLatLngs([]); return; }
     layerKeys().forEach(function (k) {
       var pl = P[k], off = dayFor(pl) && hoursState(pl, d) === 'closed';
       marks[k] = marker(k, '<div class="lp ' + pl.cat + (off ? ' off' : '') + (pl.r ? ' rated' : '') + '">' + iconFor(pl) + (pl.r ? '<span class="rt">' + r1(pl.r) + '</span>' : '') + '</div>', 0).addTo(pinLayer);
@@ -300,9 +313,12 @@
     }).join('');
   }
   function renderLayers() {
+    var left = layersEl.scrollLeft;
     layersEl.innerHTML = LAYERS.map(function (l) {
-      return '<button class="chip lay ' + l.id + '" type="button" data-layer="' + l.id + '" aria-pressed="' + (on[l.id] ? 'true' : 'false') + '"><i></i>' + esc(l.label) + '</button>';
+      var z = l.id === 'zones', pressed = z ? on.zones || solo : on[l.id] && !solo;
+      return '<button class="chip lay ' + l.id + (z && solo ? ' solo' : '') + '" type="button" data-layer="' + l.id + '" aria-pressed="' + (pressed ? 'true' : 'false') + '"><i></i>' + esc(z && solo ? 'Только районы' : l.label) + '</button>';
     }).join('');
+    layersEl.scrollLeft = left;
   }
 
   /* ---------- my location ---------- */
@@ -383,7 +399,7 @@
     h += '<div class="card-title">' + esc(p.name) + '</div>';
     var meta = [p.kind, p.area].filter(Boolean).join(' · ');
     if (meta) h += '<div class="meta">' + esc(meta) + '</div>';
-    h += rateHtml(p) + distHtml(p) + whyHtml(p);
+    h += rateHtml(p) + distHtml(p) + whyHtml(p) + sayHtml(p);
     if (p.note) h += '<p class="text">' + esc(p.note) + '</p>';
     h += infoHtml(p);
     h += '<div class="links">' + gmLink(placeUrl(key), 'Открыть в Google Maps') + gmLink(routeUrl(key), 'Маршрут от меня') + '</div>';
@@ -391,30 +407,33 @@
     card.hidden = false;
     card.scrollTop = 0;
     cardKey = key;
+    hiZone(-1); syncSolo();
   }
   function showZone(i, move) {
     var z = ZONES[+i];
     if (!z) return;
     selKey = null; selI = -1; cardKey = null;
     if (!on.zones) { on.zones = true; saveLayers(); renderLayers(); }
-    if (move) map.fitBounds(L.latLngBounds(z.rings[0]), { paddingTopLeft: [30, 60], paddingBottomRight: [60, 120], maxZoom: 16, animate: false });
+    if (move) afterSheet(function () { map.fitBounds(L.latLngBounds(z.rings[0]), { paddingTopLeft: [30, 60], paddingBottomRight: [60, 120], maxZoom: 16, animate: false }); onZoom(); });
     onZoom();
+    hiZone(+i);
     var k = ZK[z.k];
     card.innerHTML = '<button class="card-x" type="button" aria-label="Закрыть">×</button><div class="card-title"><span class="zsw" style="background:' + k.c + '"></span> ' + esc(z.name) + '</div>' +
       '<div class="meta">' + esc(k.label) + '</div><p class="text">' + esc(z.desc) + '</p>';
     card.hidden = false;
+    syncSolo();
     markSel();
   }
-  function hideCard() { card.hidden = true; cardKey = null; }
+  function hideCard() { card.hidden = true; cardKey = null; hiZone(-1); syncSolo(); }
 
   // from: 'list' moves the map to the place, 'map' scrolls the list to it.
   function select(key, i, from) {
     var p = P[key];
     if (!p) return;
     selKey = key; selI = typeof i === 'number' ? i : -1;
-    if (p.cat && !on[p.cat]) { on[p.cat] = true; saveLayers(); renderLayers(); drawPins(); }
+    if (solo || (p.cat && !on[p.cat])) { solo = false; if (p.cat) on[p.cat] = true; saveLayers(); renderLayers(); drawPins(); onZoom(); }
     if (from === 'list') {
-      focusOn([p.lat, p.lon], Math.max(map.getZoom(), 16));
+      afterSheet(function () { focusOn([p.lat, p.lon], Math.max(map.getZoom(), 16)); });
     } else {
       var li = sheet.querySelector('.item[data-k="' + key + '"]');
       if (li) {
@@ -431,10 +450,84 @@
   $('zin').addEventListener('click', function () { map.zoomIn(1); });
   $('zout').addEventListener('click', function () { map.zoomOut(1); });
   $('zfit').addEventListener('click', function () { fit(true); });
-  $('grow').addEventListener('click', function () {
-    mainEl.classList.toggle('big');
-    setTimeout(function () { map.invalidateSize({ animate: false }); }, 300);
+  $('grow').addEventListener('click', function () { setSheet(sheetState === 'map' ? 'half' : 'map'); });
+
+  /* ---------- bottom sheet: list / half / map ---------- */
+  var sheetState = 'half', sheetT = 0, drag = null, wide = window.matchMedia('(min-width: 900px)');
+  function setH(px) { mainEl.style.setProperty('--maph', px + 'px'); }
+  function halfPx() { return Math.round(mainEl.clientHeight * 0.43); }
+  // The grip overlaps the map by its negative top margin, so only the rest of it takes room.
+  function mapMax() { return mainEl.clientHeight - grip.offsetHeight - (parseFloat(getComputedStyle(grip).marginTop) || 0); }
+  function setSheet(st) {
+    sheetState = st;
+    mainEl.classList.toggle('s-map', st === 'map');
+    mainEl.classList.toggle('s-list', st === 'list');
+    setH(st === 'map' ? mapMax() : st === 'list' ? 0 : halfPx());
+    clearTimeout(sheetT);
+    sheetT = setTimeout(function () { map.invalidateSize({ pan: false }); }, 300);
+  }
+  // Runs fn once the map is visible again (the list state hides it).
+  function afterSheet(fn) {
+    if (sheetState !== 'list' || wide.matches) { fn(); return; }
+    setSheet('half');
+    setTimeout(function () { map.invalidateSize({ pan: false }); fn(); }, 320);
+  }
+  function dragStart(y) {
+    drag = { y: y, h: vp.offsetHeight, st: sheetState, moved: 0, dy: 0, raf: 0 };
+    drag.cur = drag.h;
+    mainEl.classList.add('dragging');
+    mainEl.classList.remove('s-map', 's-list');
+    drag.max = mapMax();
+    setH(drag.h);
+  }
+  function dragMove(y) {
+    drag.dy = y - drag.y;
+    drag.moved = Math.max(drag.moved, Math.abs(drag.dy));
+    drag.cur = Math.max(0, Math.min(drag.max, drag.h + drag.dy));
+    setH(drag.cur);
+    if (!drag.raf) drag.raf = requestAnimationFrame(function () { if (drag) drag.raf = 0; map.invalidateSize({ pan: false }); });
+  }
+  function dragEnd() {
+    var d = drag, order = ['list', 'half', 'map'];
+    drag = null;
+    mainEl.classList.remove('dragging');
+    if (d.moved < 6) { setSheet(d.st === 'half' ? 'map' : 'half'); return; }   // a tap on the grip
+    var h = d.cur, pos = [0, halfPx(), d.max], best = 0, from = order.indexOf(d.st);
+    pos.forEach(function (p, i) { if (Math.abs(p - h) < Math.abs(pos[best] - h)) best = i; });
+    if (best === from && Math.abs(d.dy) > 40) best = Math.max(0, Math.min(2, from + (d.dy > 0 ? 1 : -1)));
+    setSheet(order[best]);
+  }
+  grip.addEventListener('pointerdown', function (e) {
+    try { grip.setPointerCapture(e.pointerId); } catch (err) {}
+    dragStart(e.clientY);
   });
+  grip.addEventListener('pointermove', function (e) { if (drag) dragMove(e.clientY); });
+  grip.addEventListener('pointerup', function () { if (drag) dragEnd(); });
+  grip.addEventListener('pointercancel', function () { if (drag) dragEnd(); });
+  grip.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSheet(sheetState === 'half' ? 'map' : 'half'); }
+  });
+  // Pulling the list down from its top drags the whole sheet.
+  var ts = null;
+  sheet.addEventListener('touchstart', function (e) {
+    ts = e.touches.length === 1 && !wide.matches ? { x: e.touches[0].clientX, y: e.touches[0].clientY, on: false } : null;
+  }, { passive: true });
+  sheet.addEventListener('touchmove', function (e) {
+    if (!ts) return;
+    var t = e.touches[0], dy = t.clientY - ts.y, dx = t.clientX - ts.x;
+    if (!ts.on) {
+      if (Math.abs(dy) < 10 && Math.abs(dx) < 10) return;
+      if (sheet.scrollTop > 0 || dy < 10 || Math.abs(dx) > dy) { ts = null; return; }
+      ts.on = true;
+      dragStart(t.clientY);
+    }
+    if (e.cancelable) e.preventDefault();
+    dragMove(t.clientY);
+  }, { passive: false });
+  function touchEnd() { if (ts && ts.on && drag) dragEnd(); ts = null; }
+  sheet.addEventListener('touchend', touchEnd);
+  sheet.addEventListener('touchcancel', touchEnd);
+  window.addEventListener('resize', function () { if (!drag && !wide.matches) setSheet(sheetState); });
   chipsEl.addEventListener('click', function (e) {
     var c = e.target.closest('.chip');
     if (c) { hideCard(); setArea(c.dataset.map, c.dataset.map !== day.map); }
@@ -443,8 +536,14 @@
     var c = e.target.closest('.chip');
     if (!c) return;
     var id = c.dataset.layer;
-    on[id] = !on[id];
-    saveLayers(); renderLayers(); drawPins(); onZoom(); markSel();
+    if (id === 'zones') {
+      if (solo) { solo = false; on.zones = false; }
+      else if (on.zones) solo = true;
+      else on.zones = true;
+    } else if (solo) { solo = false; on[id] = true; }
+    else on[id] = !on[id];
+    if (solo && cardKey) hideCard();
+    saveLayers(); renderLayers(); drawPins(); syncSolo(); hiZone(-1); onZoom(); markSel();
   });
   card.addEventListener('click', function (e) { if (e.target.closest('.card-x')) hideCard(); });
   sheet.addEventListener('click', function (e) {
@@ -476,6 +575,7 @@
     day = d; selKey = null; selI = -1;
     hideCard();
     Array.prototype.forEach.call(tabsEl.children, function (b) { b.setAttribute('aria-pressed', b.dataset.id === d.id ? 'true' : 'false'); });
+    gripTitle.textContent = d.title;
     renderSheet();
     renderChips();
     drawPins();
