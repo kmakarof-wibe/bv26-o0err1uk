@@ -50,22 +50,22 @@ window.TRIP = (function () {
     hviezd:  { r: 4.3, rc: 533, why: 'Семейная часть ярмарки: карусель и больше места, по дороге в отель.', cat: 'market', sec: 'market', city: 'ba', name: 'Ярмарка на Hviezdoslavovo námestie', kind: 'ярмарка', area: 'Братислава', lat: 48.1421, lon: 17.1085, g: 'Hviezdoslavovo námestie, Bratislava',
                note: 'Семейная зона с каруселью и лабиринтом. Основная часть работает до 23 декабря.',
                hrs: { 22: '10:00–22:00', 23: '10:00–22:00' } },
-    rathaus: { r: 4.4, rc: 401, why: 'Самая большая ярмарка и единственная с катком. Работает все дни поездки, в сочельник до 18:30.', cat: 'market', sec: 'market', city: 'wien', name: 'Christkindlmarkt на Rathausplatz', kind: 'ярмарка', area: 'Innere Stadt', lat: 48.2103, lon: 16.3590, g: 'Wiener Christkindlmarkt, Rathausplatz, Wien',
+    rathaus: { r: 4.4, rc: 401, why: 'Самая большая ярмарка и единственная с катком. Работает все дни поездки, в сочельник до 18:30.', say: 'Местные считают её самой туристической и многолюдной. Идти стоит ради катка и детских аттракционов, а не ради лотков.', cat: 'market', sec: 'market', city: 'wien', name: 'Christkindlmarkt на Rathausplatz', kind: 'ярмарка', area: 'Innere Stadt', lat: 48.2103, lon: 16.3590, g: 'Wiener Christkindlmarkt, Rathausplatz, Wien',
                note: 'Главная ярмарка Вены. Каток Eistraum с дорожками через парк, карусель, детский поезд. Каток работает в те же часы.',
                hrs: { 23: '10:00–22:00', 24: '10:00–18:30', 25: '10:00–22:00', 26: '10:00–22:00' } },
     steph:   { rnote: 'оценка собора', r: 4.7, rc: 143190, why: 'Собор — главная точка Вены, а ярмарка вокруг него в трёх минутах от отеля и открыта все дни. У самой ярмарки отзывов мало: 4,3 при 16.', cat: 'market', sec: 'market', city: 'wien', name: 'Stephansdom и ярмарка у собора', kind: 'собор и ярмарка', area: 'Innere Stadt', lat: 48.2085, lon: 16.3731, g: 'Stephansdom, Wien',
                note: 'Часы указаны для ярмарки. В собор пускают 9:00–11:30 и 13:00–16:30, 25 и 26 декабря только 13:00–16:30.',
                hrs: { 23: '11:00–21:00', 24: '11:00–16:00', 25: '11:00–19:00', 26: '11:00–19:00' } },
-    amhof:   { r: 4.5, rc: 201, why: 'Одна из трёх лучших по оценке ярмарок центра: меньше сувениров, больше ремёсел и еды.', cat: 'market', sec: 'market', city: 'wien', name: 'Ярмарка Am Hof', kind: 'ярмарка', area: 'Innere Stadt', lat: 48.2111, lon: 16.3677, g: 'Weihnachtsmarkt Am Hof, Wien',
+    amhof:   { r: 4.5, rc: 201, why: 'Одна из трёх лучших по оценке ярмарок центра: меньше сувениров, больше ремёсел и еды. В программе не стоит: она в двух минутах от Freyung, зайти можно по пути.', cat: 'market', sec: 'market', city: 'wien', name: 'Ярмарка Am Hof', kind: 'ярмарка', area: 'Innere Stadt', lat: 48.2111, lon: 16.3677, g: 'Weihnachtsmarkt Am Hof, Wien',
                note: 'Ремёсла и хорошая еда на старинной площади.', tags: [['book', 'последний день 23 декабря']],
                hrs: { 23: '11:00–21:00', 24: null, 25: null, 26: null } },
     freyung: { r: 4.7, rc: 166, why: 'Самая высокая оценка среди ярмарок Вены. Маленькая, старинная, без толпы.', cat: 'market', sec: 'market', city: 'wien', name: 'Altwiener Christkindlmarkt, Freyung', kind: 'ярмарка', area: 'Innere Stadt', lat: 48.2116, lon: 16.3652, g: 'Altwiener Christkindlmarkt Freyung, Wien',
                note: 'Самая старая ярмарка Вены, с 1772 года. Кукольный спектакль в 10:00.', tags: [['book', 'последний день 23 декабря']],
                hrs: { 23: '10:00–21:00', 24: null, 25: null, 26: null } },
-    karls:   { r: 4.5, rc: 527, why: 'Только ручная работа и органическая еда, для детей солома и мастерские. Одна из трёх лучших по оценке.', cat: 'market', sec: 'market', city: 'wien', name: 'Art Advent на Karlsplatz', kind: 'ярмарка', area: 'Wieden', lat: 48.1992, lon: 16.3708, g: 'Art Advent Karlsplatz, Wien',
+    karls:   { r: 4.5, rc: 527, why: 'Только ручная работа и органическая еда, для детей солома и мастерские. Одна из трёх лучших по оценке.', say: 'Местный автор обзоров на форуме Rick Steves называет её лучшей для похода с детьми.', cat: 'market', sec: 'market', city: 'wien', name: 'Art Advent на Karlsplatz', kind: 'ярмарка', area: 'Wieden', lat: 48.1992, lon: 16.3708, g: 'Art Advent Karlsplatz, Wien',
                note: 'Ярмарка ремёсел перед Карлскирхе с детской программой.', tags: [['book', 'последний день 23 декабря']],
                hrs: { 23: '12:00–20:00', 24: null, 25: null, 26: null } },
-    spittel: { r: 4.5, rc: 604, why: 'Лотки в узких переулках, самая атмосферная. Больше всего отзывов среди ярмарок с оценкой 4,5.', cat: 'market', sec: 'market', city: 'wien', name: 'Ярмарка на Spittelberg', kind: 'ярмарка', area: 'Neubau', lat: 48.2028, lon: 16.3554, g: 'Weihnachtsmarkt am Spittelberg, Wien',
+    spittel: { r: 4.5, rc: 604, why: 'Лотки в узких переулках, самая атмосферная. Больше всего отзывов среди ярмарок с оценкой 4,5. Стоит в программе вечером 23-го.', say: 'Гиды и местные хвалят за ремёсла и атмосферу. Она больше про прогулку и покупки, детских аттракционов здесь нет.', cat: 'market', sec: 'market', city: 'wien', name: 'Ярмарка на Spittelberg', kind: 'ярмарка', area: 'Neubau', lat: 48.2028, lon: 16.3554, g: 'Weihnachtsmarkt am Spittelberg, Wien',
                note: 'Лотки в узких бидермейерских переулках.', tags: [['book', 'последний день 23 декабря']],
                hrs: { 23: '14:00–21:30', 24: null, 25: null, 26: null } },
     mtp:     { r: 4.4, rc: 51, why: 'Удобно совместить с Naturhistorisches Museum: ярмарка прямо перед входом и работает 26-го.', cat: 'market', sec: 'market', city: 'wien', name: 'Weihnachtsdorf на Maria-Theresien-Platz', kind: 'ярмарка', area: 'Innere Stadt', lat: 48.2046, lon: 16.3610, g: 'Weihnachtsdorf Maria-Theresien-Platz, Wien',
@@ -118,8 +118,8 @@ window.TRIP = (function () {
     /* ----- food: Rathaus and MuseumsQuartier ----- */
     landtmann:{ say: 'Отзывы прохладные: красиво, дорого, много туристов; хвалят штрудель. Местные чаще называют Sperl, Prückel и Korb.', r: 4.4, rc: 22052, why: '22 тысячи отзывов при оценке 4,4: самая надёжная из больших кофеен. Стоит у катка, пускают без брони.', cat: 'food', sec: 'cafe', sec2: 'xmas', city: 'wien', ico: 'cafe', days: [24, 25], name: 'Café Landtmann', kind: 'кофейня', area: 'у Rathausplatz', lat: 48.2116, lon: 16.3615, g: 'Café Landtmann, Universitätsring 4, Wien',
                 note: 'Классическая кофейня прямо у ярмарки на Rathausplatz, в меню есть шницель. С четверга по воскресенье после 11:00 столики не бронируют, так что 25-го это запасной вариант без брони, после катка. 24-го закрывается в 16:00.', hrs: { 23: '7:30–24:00', 24: '7:30–16:00', 25: '7:30–24:00' } },
-    glacis:   { say: 'Хвалят. Советуют бронировать сильно заранее; шницель здесь дорогой.', r: 4.4, rc: 5660, why: 'Спокойный зал и сад за MuseumsQuartier, хорошая венская кухня без туристической суеты.', cat: 'food', sec: 'rest', city: 'wien', ico: 'rest', days: [], name: 'Glacis Beisl', kind: 'ресторан', area: 'MuseumsQuartier', lat: 48.2034, lon: 16.3572, g: 'Glacis Beisl, Breite Gasse 4, Wien',
-                note: 'Венская классика в саду MuseumsQuartier, бронь по телефону.', hrs: { 23: '12:00–24:00' } },
+    glacis:   { say: 'Хвалят. Советуют бронировать сильно заранее; шницель здесь дорогой.', r: 4.4, rc: 5660, why: 'Спокойный зал и сад за MuseumsQuartier, хорошая венская кухня без туристической суеты.', cat: 'food', sec: 'rest', city: 'wien', ico: 'rest', days: [23], name: 'Glacis Beisl', kind: 'ресторан', area: 'MuseumsQuartier', lat: 48.2034, lon: 16.3572, g: 'Glacis Beisl, Breite Gasse 4, Wien',
+                note: 'Венская классика в саду MuseumsQuartier, три минуты от ярмарки на Spittelberg. Бронь по телефону.', hrs: { 23: '12:00–24:00' } },
 
     /* ----- food: Mariahilf ----- */
     oceansky: { say: 'Мнения разные: вид и штрудель хвалят, есть отзыв про очень плохое обслуживание.', r: 4.3, rc: 4021, why: 'Сюда идут за видом на 360 градусов, а не за кухней. Удобно: это тот же дом, что и океанариум.', cat: 'food', sec: 'rest', city: 'wien', ico: 'rest', days: [25], name: '360° Ocean Sky', kind: 'ресторан', area: 'Mariahilf', lat: 48.1974, lon: 16.3533, g: '360° Ocean Sky, Fritz-Grünbaum-Platz 1, Wien',
@@ -216,7 +216,7 @@ window.TRIP = (function () {
                 why: 'Парадный шницель из телятины, который отбивают в открытой кухне прямо в зале.', say: '22 обсуждения. Обычно называют лучшим «нарядным» шницелем, но дорого и с гостиничной атмосферой; некоторые считают туристическим.',
                 note: 'В 2024 и 2025 годах в сочельник здесь было праздничное меню; про 2026 год на сайте пока ничего нет. Если интересен как рождественский ужин, стоит спросить у ресторана.', tags: [['book', 'meisslundschadn.at']] },
     rebhuhn:  { cat: 'food', sec: 'rest', city: 'wien', ico: 'rest', days: [23], r: 4.6, rc: 2904, name: 'Gasthaus Rebhuhn', kind: 'венский трактир', area: 'Alsergrund', lat: 48.2186543, lon: 16.3639629, g: 'Gasthaus Rebhuhn, Berggasse 24, Wien',
-                why: 'Трактир для своих в 11 минутах от ярмарки Freyung: вариант ужина 23-го после ярмарок.', say: '14 обсуждений. Несколько человек называют здешний шницель любимым в городе, есть одна жалоба на обслуживание.',
+                why: 'Трактир для своих в 11 минутах от ярмарки Freyung: вариант ужина 23-го, если не поедете на Spittelberg.', say: '14 обсуждений. Несколько человек называют здешний шницель любимым в городе, есть одна жалоба на обслуживание.',
                 note: 'Закрыт 24 и 25 декабря, в остальные дни работает ежедневно.', tags: [['book', 'нужна бронь: rebhuhn.at']], hrs: { 24: null, 25: null } },
     schwabl:  { cat: 'food', sec: 'rest', sec2: 'xmas', city: 'wien', ico: 'rest', days: [25, 26], r: 4.7, rc: 1701, name: 'Schwabl Wirt', kind: 'венский трактир', area: 'Meidling, у Шёнбрунна', lat: 48.1833233, lon: 16.3232068, g: 'Der Schwabl Wirt, Schönbrunner Straße 250, Wien',
                 why: 'Работает 25 и 26 декабря и стоит в 12 минутах пешком от Technisches Museum: обед 26-го перед дорогой или рождественский ужин 25-го.', say: 'Главный ответ на вопрос, где поесть с детьми у Шёнбрунна вместо Plachutta: дешевле и надёжно. 10 обсуждений.',
@@ -329,11 +329,13 @@ window.TRIP = (function () {
     },
     {
       id: 'd23', dnum: 23, cities: ['wien'], dow: 'ср', num: '23', title: 'Такси в Вену и ярмарки последнего дня', map: 'wien', maps: ['wien', 'bratislava', 'route', 'wien_wide'],
-      note: 'Сегодня последний день четырёх ярмарок с лучшими оценками: Freyung (4,7), Karlsplatz, Spittelberg и Am Hof (по 4,5). Магазины работают как обычно, до 21:00: запаситесь водой и перекусами на праздники.',
+      note: 'Сегодня последний день четырёх ярмарок с лучшими оценками: Freyung (4,7), Karlsplatz, Spittelberg и Am Hof (по 4,5). Обходить все не нужно. В программе три: Karlsplatz днём (лучшая для детей), короткая остановка на Freyung и вечер на Spittelberg. Магазины работают как обычно, до 21:00: запаситесь водой и перекусами на праздники.',
       routes: [
         { label: 'Такси Братислава → Вена', mode: 'driving', stops: ['marrols', 'mercure'] },
         { label: 'Днём: собор → Karlsplatz', mode: 'walking', stops: ['mercure', 'steph', 'karls'] },
-        { label: 'Вечером: Graben → Am Hof → Freyung', mode: 'walking', stops: ['mercure', 'graben', 'amhof', 'freyung'] }
+        { label: 'Вечером: Graben → Freyung', mode: 'walking', stops: ['mercure', 'graben', 'freyung'] },
+        { label: 'Freyung → Spittelberg', mode: 'transit', stops: ['freyung', 'spittel'] },
+        { label: 'Spittelberg → отель', mode: 'transit', stops: ['spittel', 'mercure'] }
       ],
       items: [
         { t: '08:00', p: 'marrols', title: 'Завтрак в отеле', text: 'Включён в бронь. Если встанете раньше, Голубая церковь в пяти минутах от отеля.' },
@@ -341,14 +343,14 @@ window.TRIP = (function () {
         { t: '09:30', p: 'marrols', title: 'Такси в Вену', text: 'Около часа в пути, 80 км.', tags: [['book', 'заказать заранее']] },
         { t: '10:45', p: 'mercure', title: 'Mercure Wien Zentrum', text: 'Оставить чемоданы. Заселение с 15:00, но номера могут дать и раньше.', tags: [['ok', 'бронь есть']] },
         { t: '11:00', p: 'steph', title: 'Stephansdom и ярмарка у собора', text: 'Три минуты от отеля. В собор пускают до 11:30 и снова с 13:00 до 16:30, вход в основную часть свободный.', tags: [['ok', 'ярмарка 11:00–21:00']] },
-        { t: '12:00', title: 'Обед рядом с отелем', text: 'Местные советуют Gasthaus Pöschl и Zu den 3 Hacken: оба в шести-семи минутах от отеля, бронь по телефону. Ближе всего Griechenbeisl и Lugeck. Все в списке «Где поесть рядом» ниже.', tags: [['book', 'лучше забронировать']] },
+        { t: '12:00', title: 'Обед рядом с отелем', text: 'Местные советуют Gasthaus Pöschl и Zu den 3 Hacken: оба в шести-семи минутах от отеля, бронь по телефону. Ближе всего Griechenbeisl и Lugeck. Либо пообедать по дороге на Karlsplatz в Gmoakeller: это главный совет местных, от него до ярмарки восемь минут. Все в списке «Где поесть рядом» ниже.', tags: [['book', 'лучше забронировать']] },
         { t: '13:30', p: 'karls', title: 'Art Advent на Karlsplatz', text: 'Ярмарка ремёсел перед Карлскирхе с детской программой. Пешком по Kärntner Straße мимо Оперы 15 минут, либо одна остановка на U1.', tags: [['ok', 'сегодня 12:00–20:00'], ['book', 'последний день']] },
         { t: '15:00', p: 'mercure', title: 'Заселение и отдых', text: 'U1 от Karlsplatz до Stephansplatz, одна остановка.' },
         { t: '17:00', p: 'graben', title: 'Graben и Kohlmarkt', text: 'Самая нарядная иллюминация города: огромные люстры над улицей. За десертом: Demel на Kohlmarkt (местные считают, что он стоит очереди) или Oberlaa на Neuer Markt, куда венцы ходят сами.' },
-        { t: '17:30', p: 'amhof', title: 'Ярмарка Am Hof', text: 'Ремёсла и хорошая еда на старинной площади.', tags: [['ok', 'сегодня 11:00–21:00'], ['book', 'последний день']] },
-        { t: '18:15', p: 'freyung', title: 'Altwiener Christkindlmarkt на Freyung', text: 'Самая старая ярмарка Вены, с 1772 года. Две минуты от Am Hof.', tags: [['ok', 'сегодня 10:00–21:00'], ['book', 'последний день']] },
-        { t: '19:00', title: 'Ужин', text: 'С лотков на ярмарках или в ресторане: Gasthaus Rebhuhn в 11 минутах отсюда, а главный совет местных, Gmoakeller, работает сегодня и закрыт в праздники. Если остались силы, до Rathausplatz отсюда семь минут, ярмарка работает до 22:00.' },
-        { t: '20:15', p: 'mercure', title: 'В отель', text: 'Пешком 12 минут или одна остановка на U3 от Herrengasse до Stephansplatz.' }
+        { t: '17:30', p: 'freyung', title: 'Altwiener Christkindlmarkt на Freyung', text: 'Самая старая ярмарка Вены, с 1772 года, и самая высокая оценка в городе. Маленькая: хватит получаса. Ярмарка Am Hof в двух минутах отсюда, заходить на неё необязательно.', tags: [['ok', 'сегодня 10:00–21:00'], ['book', 'последний день']] },
+        { t: '18:15', p: 'spittel', title: 'Ярмарка на Spittelberg', text: 'Главная ярмарка вечера: лотки в узких бидермейерских переулках, ремёсла и еда без суеты больших площадей. От Freyung одна остановка на U3: Herrengasse → Volkstheater, дальше пять минут пешком.', tags: [['ok', 'сегодня 14:00–21:30'], ['book', 'последний день']] },
+        { t: '19:15', title: 'Ужин на Spittelberg', text: 'С лотков на ярмарке или в Glacis Beisl в трёх минутах: местные его хвалят, но стол нужно бронировать заранее.', tags: [['book', 'Glacis Beisl: бронь по телефону']] },
+        { t: '20:15', p: 'mercure', title: 'В отель', text: 'U3 от Volkstheater до Stephansplatz, две остановки, и пять минут пешком.' }
       ]
     },
     {
