@@ -416,7 +416,8 @@ window.TRIP = (function () {
         { label: 'Такси Братислава → Вена', mode: 'driving', stops: ['marrols', 'mercure'] },
         { label: 'Днём: собор → Karlsplatz', mode: 'walking', stops: ['mercure', 'steph', 'karls'] },
         { label: 'Вечером: Graben → Freyung', mode: 'walking', stops: ['mercure', 'graben', 'freyung'] },
-        { label: 'Freyung → Spittelberg', mode: 'transit', stops: ['freyung', 'spittel'] },
+        { label: 'Freyung → каток у Ратуши', mode: 'walking', stops: ['freyung', 'rathaus'] },
+        { label: 'Каток → Spittelberg', mode: 'walking', stops: ['rathaus', 'spittel'] },
         { label: 'Spittelberg → отель', mode: 'transit', stops: ['spittel', 'mercure'] }
       ],
       items: [
@@ -430,9 +431,10 @@ window.TRIP = (function () {
         { t: '15:00', p: 'mercure', title: 'Заселение и отдых', text: 'U1 от Karlsplatz до Stephansplatz, одна остановка.' },
         { t: '17:00', p: 'graben', title: 'Graben и Kohlmarkt', text: 'Самая нарядная иллюминация города: огромные люстры над улицей. За десертом: Demel на Kohlmarkt (местные считают, что он стоит очереди) или Oberlaa на Neuer Markt, куда венцы ходят сами.' },
         { t: '17:30', p: 'freyung', title: 'Altwiener Christkindlmarkt на Freyung', text: 'Самая старая ярмарка Вены, с 1772 года, и самая высокая оценка в городе. Маленькая: хватит получаса. Ярмарка Am Hof в двух минутах отсюда, заходить на неё необязательно.', tags: [['ok', 'сегодня 10:00–21:00'], ['book', 'последний день']] },
-        { t: '18:15', p: 'spittel', title: 'Ярмарка на Spittelberg', text: 'Главная ярмарка вечера: лотки в узких бидермейерских переулках, ремёсла и еда без суеты больших площадей. От Freyung одна остановка на U3: Herrengasse → Volkstheater, дальше пять минут пешком.', tags: [['ok', 'сегодня 14:00–21:30'], ['book', 'последний день']] },
-        { t: '19:15', title: 'Ужин на Spittelberg', text: 'С лотков на ярмарке или в Glacis Beisl в трёх минутах: местные его хвалят, но стол нужно бронировать заранее.', tags: [['book', 'Glacis Beisl: бронь по телефону']] },
-        { t: '20:15', p: 'mercure', title: 'В отель', text: 'U3 от Volkstheater до Stephansplatz, две остановки, и пять минут пешком.' }
+        { t: '18:10', p: 'rathaus', title: 'Каток на Rathausplatz', text: 'От Freyung 8 минут пешком по Schottengasse. Коньки дают напрокат. Час на льду, потом погреться пуншем на ярмарке.', tags: [['ok', 'сегодня 10:00–22:00']] },
+        { t: '19:20', p: 'spittel', title: 'Ярмарка на Spittelberg', text: 'Главная ярмарка вечера: лотки в узких бидермейерских переулках, ремёсла и еда без суеты больших площадей. От Ратуши 12 минут пешком мимо Парламента и Volkstheater.', tags: [['ok', 'сегодня 14:00–21:30'], ['book', 'последний день']] },
+        { t: '20:00', title: 'Ужин на Spittelberg', text: 'С лотков на ярмарке или в Glacis Beisl в трёх минутах: местные его хвалят, но стол нужно бронировать заранее.', tags: [['book', 'Glacis Beisl: бронь по телефону на 20:00']] },
+        { t: '21:00', p: 'mercure', title: 'В отель', text: 'U3 от Volkstheater до Stephansplatz, две остановки, и пять минут пешком.' }
       ]
     },
     {
